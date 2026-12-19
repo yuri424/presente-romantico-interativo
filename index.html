@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe6ec">
+  <meta name="description" content="Uma surpresa romântica para você.">
+  <title>Um presente para você</title>
+  <style>
+    :root{color-scheme:light;--rose:#d71949;--wine:#8f1034;--gold:#ffdf83;--muted:#9b4960}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow-x:hidden;padding:18px 12px;background:radial-gradient(circle at 50% 30%,#fff8fa 0,transparent 42%),linear-gradient(145deg,#ffe6ec,#ffb8cb);font-family:Georgia,'Times New Roman',serif;color:#572037}
+    #restart{position:fixed;z-index:10;right:14px;top:max(14px,env(safe-area-inset-top));border:1px solid #a8546e55;background:#ffffffdf;color:#83324d;border-radius:999px;padding:10px 15px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 15px #7b1c3b18}
+    #scene{position:relative;width:min(100%,460px);height:min(88vh,720px);height:min(88svh,720px);min-height:520px;isolation:isolate}
+    .glow{position:absolute;inset:8% 0 auto;height:55%;background:radial-gradient(ellipse,#fff9 0,transparent 68%);opacity:0;transition:opacity 1s;pointer-events:none}
+    .photo .glow{opacity:1}
+    .bouquet{position:absolute;z-index:2;left:50%;bottom:160px;width:min(78vw,300px);height:auto;transform:translate(-50%,105px) scale(.5);opacity:0;overflow:visible;transition:transform 1.8s cubic-bezier(.2,.9,.25,1),opacity .7s;pointer-events:none}
+    .open .bouquet{transform:translate(-50%,-5px) scale(1);opacity:1;pointer-events:auto}
+    .bloom{transform-box:fill-box;transform-origin:center;cursor:pointer;transition:filter .2s}
+    .bloom:hover,.bloom:focus{filter:brightness(1.12);outline:none}
+    .open:not(.photo) .bloom{animation:beat 2.2s ease-in-out infinite}
+    .open:not(.photo) .bloom:nth-of-type(even){animation-delay:.3s}
+    @keyframes beat{50%{transform:scale(1.08)}}
+    .gift{position:absolute;z-index:3;left:50%;bottom:80px;width:190px;height:176px;transform:translateX(-50%);filter:drop-shadow(0 13px 13px #6e12332b);cursor:pointer;animation:bob 2.6s ease-in-out infinite}
+    .gift:focus-visible,#restart:focus-visible{outline:2px dashed var(--muted);outline-offset:5px}
+    @keyframes bob{50%{transform:translate(-50%,-8px) rotate(1deg)}}
+    .box{position:absolute;bottom:0;left:10px;right:10px;height:112px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,var(--wine),var(--rose) 48%,#fb7185 58%,var(--wine));box-shadow:0 14px 24px #0003}
+    .box:after,.lid:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:27px;transform:translateX(-50%);background:linear-gradient(90deg,#d59a28,var(--gold),#d59a28)}
+    .lid{position:absolute;left:0;right:0;bottom:108px;height:46px;border-radius:10px;background:linear-gradient(90deg,var(--wine),#f43f5e 45%,#fb7185 57%,var(--wine));box-shadow:0 4px 10px #0003;transform-origin:50% 100%}
+    .bow{position:absolute;z-index:1;top:-25px;left:50%;width:35px;height:25px;border:7px solid var(--gold);border-radius:50%;transform:translateX(-50%) rotate(-12deg)}
+    .bow:after{content:"";position:absolute;left:24px;top:-5px;width:35px;height:25px;border:7px solid var(--gold);border-radius:50%;transform:rotate(24deg)}
+    .open .gift{animation:none}
+    .open .lid{animation:lid 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+    @keyframes lid{28%{transform:translateY(-65px) rotate(-8deg)}100%{transform:translate(-150px,70px) rotate(-70deg);opacity:0}}
+    .reveal{position:absolute;z-index:5;left:50%;top:2%;width:min(68%,260px);transform:translate(-50%,var(--dy,80px)) scale(.2) rotate(-8deg);opacity:0;pointer-events:none;transition:transform 1.5s cubic-bezier(.2,.85,.25,1),opacity .5s}
+    .photo .reveal{transform:translate(-50%,0) scale(1) rotate(-2deg);opacity:1}
+    figure{margin:0;padding:10px 10px 0;border-radius:7px;background:#fffdf9;box-shadow:0 18px 45px #5a102c55}
+    figure svg{display:block;width:100%;aspect-ratio:3/4;border-radius:3px;background:#f6e8eb}
+    figcaption{padding:9px 0 13px;text-align:center;color:#be123c;font:600 clamp(1.8rem,8vw,2.4rem cursive);font-family:'Brush Script MT','Segoe Script',cursive}
+    .hint{position:absolute;z-index:7;left:0;right:0;bottom:16px;text-align:center;color:var(--muted);font-size:clamp(.9rem,3.8vw,1rem);letter-spacing:.03em;text-shadow:0 1px 0 #fff8}
+    @media(max-height:600px){body{place-items:start center}#scene{height:620px;min-height:620px}.gift{bottom:62px}.bouquet{bottom:140px}.reveal{width:min(58%,210px)}.hint{bottom:5px}}
+    @media(max-width:360px){#scene{min-height:500px}.gift{transform:translateX(-50%) scale(.86);transform-origin:bottom center}.bouquet{width:230px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <button id="restart" type="button">↻ Recomeçar</button>
+  <main id="scene" aria-label="Presente romântico interativo">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="reveal" id="reveal">
+      <figure>
+        <svg viewBox="0 0 240 320" role="img" aria-label="Ilustração romântica de um casal">
+          <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f9c8d3"/><stop offset="1" stop-color="#ffe9d9"/></linearGradient></defs>
+          <rect width="240" height="320" fill="url(#sky)"/><circle cx="187" cy="55" r="24" fill="#fff4d1" opacity=".8"/>
+          <path d="M0 245q48-55 94 0t146-5v80H0" fill="#d3e2be"/><path d="M0 270q67-48 132 0t108-8v58H0" fill="#9ebd91"/>
+          <g><path d="M35 320v-77q0-39 40-39t40 39v77" fill="#b7355c"/><circle cx="75" cy="174" r="31" fill="#d89a78"/><path d="M44 174q0-42 33-42 35 0 32 43-12-19-33-19-12 0-32 18" fill="#4c302d"/>
+          <path d="M117 320v-82q0-42 43-42t43 42v82" fill="#4f7691"/><circle cx="160" cy="166" r="34" fill="#e2af8b"/><path d="M127 165q-3-45 36-45 37 0 32 49-13-22-39-22-12 0-29 18" fill="#51352f"/>
+          <path d="M103 224q25 19 36 0" fill="none" stroke="#fff2e8" stroke-width="8" stroke-linecap="round"/>
+          <path d="M113 116c-15-17-40 5 0 32 40-27 15-49 0-32" fill="#e84769"/>
+          </g>
+        </svg>
+        <figcaption>te amo ❤️</figcaption>
+      </figure>
+    </div>
+    <svg class="bouquet" id="bouquet" viewBox="0 0 260 300" aria-label="Buquê de rosas; escolha uma rosa">
+      <path d="M130 292 30 150q25-20 54 0 46 28 92 0 29-20 54 0z" fill="#e9c2c8" stroke="#cf9da8" stroke-width="2"/>
+      <path d="M130 292 78 147m52 145 52-145" stroke="#bf8998" fill="none"/>
+      <path d="M130 290Q105 213 54 179M130 290q21-82 76-111m-76 111q1-86 0-144" stroke="#478552" stroke-width="5" fill="none"/>
+      <g fill="#4f9a5a"><path d="M94 221q-38-38-47-10 15 29 47 10m69-10q40-36 49-8-16 29-49 8m-38-47q-28-42-43-19 8 33 43 19"/></g>
+      <g class="bloom" role="button" tabindex="0" aria-label="Escolher esta rosa" transform="translate(130 73)"><circle r="37" fill="#b90f38"/><g fill="#f34869"><ellipse cy="-20" rx="17" ry="24"/><ellipse cy="20" rx="17" ry="24"/><ellipse cx="-20" rx="24" ry="17"/><ellipse cx="20" rx="24" ry="17"/><ellipse cx="-14" cy="-14" rx="18" ry="22" transform="rotate(-35 -14 -14)"/><ellipse cx="14" cy="-14" rx="18" ry="22" transform="rotate(35 14 -14)"/></g><circle r="11" fill="#9a0b2c"/><path d="M-7 1q-2-9 5-9 10 0 8 8Q3 7-4 5" fill="none" stroke="#ffb0bf" stroke-width="2"/></g>
+      <g class="bloom" role="button" tabindex="0" aria-label="Escolher esta rosa" transform="translate(73 120) scale(.86)"><circle r="34" fill="#9b0d2f"/><g fill="#ff7991"><ellipse cy="-18" rx="16" ry="22"/><ellipse cy="18" rx="16" ry="22"/><ellipse cx="-18" rx="22" ry="16"/><ellipse cx="18" rx="22" ry="16"/><ellipse cx="-13" cy="-13" rx="16" ry="20"/><ellipse cx="13" cy="-13" rx="16" ry="20"/></g><circle r="10" fill="#740720"/></g>
+      <g class="bloom" role="button" tabindex="0" aria-label="Escolher esta rosa" transform="translate(187 120) scale(.86)"><circle r="34" fill="#9b0d2f"/><g fill="#f34869"><ellipse cy="-18" rx="16" ry="22"/><ellipse cy="18" rx="16" ry="22"/><ellipse cx="-18" rx="22" ry="16"/><ellipse cx="18" rx="22" ry="16"/><ellipse cx="-13" cy="-13" rx="16" ry="20"/><ellipse cx="13" cy="-13" rx="16" ry="20"/></g><circle r="10" fill="#740720"/></g>
+      <g class="bloom" role="button" tabindex="0" aria-label="Escolher esta rosa" transform="translate(105 164) scale(.78)"><circle r="32" fill="#9b0d2f"/><g fill="#ff7991"><ellipse cy="-17" rx="15" ry="21"/><ellipse cy="17" rx="15" ry="21"/><ellipse cx="-17" rx="21" ry="15"/><ellipse cx="17" rx="21" ry="15"/><ellipse cx="-12" cy="-12" rx="15" ry="19"/><ellipse cx="12" cy="-12" rx="15" ry="19"/></g><circle r="9" fill="#740720"/></g>
+      <g class="bloom" role="button" tabindex="0" aria-label="Escolher esta rosa" transform="translate(155 164) scale(.78)"><circle r="32" fill="#9b0d2f"/><g fill="#f34869"><ellipse cy="-17" rx="15" ry="21"/><ellipse cy="17" rx="15" ry="21"/><ellipse cx="-17" rx="21" ry="15"/><ellipse cx="17" rx="21" ry="15"/><ellipse cx="-12" cy="-12" rx="15" ry="19"/><ellipse cx="12" cy="-12" rx="15" ry="19"/></g><circle r="9" fill="#740720"/></g>
+      <path d="M81 224q49 18 98 0l-3 12q-46 17-92 0z" fill="#d7a12d"/><path d="M127 232q-5 18-17 27l14-3 8-20m2-4q6 18 18 27l-14-3-8-20" fill="#ffe08a"/><ellipse cx="112" cy="226" rx="15" ry="8" fill="#ffe08a" transform="rotate(-22 112 226)"/><ellipse cx="148" cy="226" rx="15" ry="8" fill="#ffe08a" transform="rotate(22 148 226)"/><circle cx="130" cy="229" r="6" fill="#d7a12d"/>
+    </svg>
+    <button class="gift" id="gift" type="button" aria-label="Abrir presente"><span class="box"></span><span class="lid"><i class="bow"></i></span></button>
+    <p class="hint" id="hint" aria-live="polite">toque para abrir</p>
+  </main>
+  <script>
+    const scene=document.querySelector('#scene');
+    const gift=document.querySelector('#gift');
+    const bouquet=document.querySelector('#bouquet');
+    const reveal=document.querySelector('#reveal');
+    const hint=document.querySelector('#hint');
+    const restart=document.querySelector('#restart');
+    let state='closed';
+    gift.addEventListener('click',()=>{
+      if(state!=='closed')return;
+      state='open';scene.classList.add('open');hint.textContent='agora escolha uma rosa 🌹';gift.setAttribute('aria-label','Presente aberto');
+    });
+    function revealPhoto(){
+      if(state!=='open')return;
+      const roseRect=bouquet.getBoundingClientRect();
+      const photoRect=reveal.getBoundingClientRect();
+      reveal.style.setProperty('--dy',`${roseRect.top+roseRect.height*.24-photoRect.top-photoRect.height/2}px`);
+      void reveal.offsetWidth;
+      state='photo';scene.classList.add('photo');hint.textContent='um carinho para guardar ❤️';
+    }
+    bouquet.addEventListener('click',event=>{if(event.target.closest('.bloom'))revealPhoto()});
+    bouquet.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.closest('.bloom')){event.preventDefault();revealPhoto()}});
+    restart.addEventListener('click',()=>{
+      state='closed';scene.classList.remove('open','photo');reveal.style.removeProperty('--dy');
+      gift.setAttribute('aria-label','Abrir presente');hint.textContent='toque para abrir';
+      const lid=document.querySelector('.lid');lid.style.animation='none';void lid.offsetWidth;lid.style.animation='';
+    });
+  </script>
+</body>
+</html>
